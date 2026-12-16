@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<style>
+
+body {
+    background-color: #eef3f9;
+    font-family: Arial, sans-serif;
+    color: #193b65;
+    text-align: center;
+    margin: 60px;
+}
+
+form {
+    background-color: white;
+    padding: 35px;
+    max-width: 450px;
+    margin: 30px auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #ccd6e2;
+}
+
+input[type="text"] {
+    padding: 12px;
+    width: 90%;
+    border: 1px solid #b5c8df;
+    border-radius: 6px;
+    margin: 15px 0;
+}
+
+input[type="submit"] {
+    background-color: #193b65;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background-color: #2464a1;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Active Sites of Glycoside Hydrolase Families</h2>
+
+<form action="gh_families.html" method="get">
+    <label for="fname">UniProt Accession Code:</label><br>
+    <input type="text" id="fname" name="fname" value="" required><br>
+    <input type="submit" value="Submit">
+</form>
+
+</body>
+</html>
