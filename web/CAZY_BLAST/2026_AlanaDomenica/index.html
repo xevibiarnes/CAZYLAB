@@ -89,7 +89,7 @@ $cols = ['Query', 'Hit', 'Identity %', 'Coverage %', 'E-value', 'Bit score', 'De
     <textarea id="sequence" name="sequence" rows="8"><?= h($seq) ?></textarea>
 
     <label for="accession">UniProt accession code</label>
-    <input type="text" id="accession" name="accession" value="<?= h($acc) ?>" placeholder="Q59001">
+    <input type="text" id="accession" name="accession" value="<?= h($acc) ?>" placeholder="D9PZ08">
 
     <label for="seqfile">Sequence file</label>
     <input type="file" id="seqfile" name="seqfile" accept=".fasta,.fa,.faa,.txt">
