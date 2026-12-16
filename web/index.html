@@ -150,7 +150,7 @@
 
     .projects {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
     }
 
@@ -183,6 +183,11 @@
     .project-card:nth-child(4) {
       --accent: #7257a5;
       --pale: #f1edf7;
+    }
+
+    .project-card:nth-child(5) {
+      --accent: #b36b32;
+      --pale: #f8eee4;
     }
 
     .project-card:hover,
@@ -252,6 +257,20 @@
       width: 88%;
       height: 88%;
       filter: drop-shadow(0 10px 12px rgb(114 87 165 / 10%));
+    }
+
+    .domains-visual {
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 50%, rgb(179 107 50 / 8%) 0 55px, transparent 56px),
+        #f8f2ea;
+    }
+
+    .domains-visual svg {
+      width: 88%;
+      height: 88%;
+      filter: drop-shadow(0 10px 12px rgb(179 107 50 / 10%));
     }
 
     .card-content {
@@ -508,6 +527,36 @@
           <h2 class="card-title">Carles' MSA &amp; Phylogenies</h2>
           <p class="card-description">Browse 83 GH families with more than 10 sequences and download their phylogenetic Newick trees.</p>
           <span class="card-action">Open MSA pipeline</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="CAZY_DOMAINS/index.html">
+        <div class="visual domains-visual" aria-hidden="true">
+          <svg viewBox="0 0 260 170" role="img">
+            <g fill="none" stroke="#17243d" stroke-width="4" stroke-linecap="round">
+              <path d="M28 85 H232"/>
+            </g>
+            <g stroke="#ffffff" stroke-width="3">
+              <rect x="50" y="58" width="54" height="54" rx="8" fill="#b36b32"/>
+              <rect x="104" y="58" width="78" height="54" rx="8" fill="#7257a5"/>
+              <rect x="182" y="58" width="30" height="54" rx="8" fill="#2f6690"/>
+            </g>
+            <g fill="#ffffff" font-family="Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">
+              <text x="77" y="89">GH</text>
+              <text x="143" y="89">DOMAIN</text>
+              <text x="197" y="89">TM</text>
+            </g>
+            <g fill="#eb5a3d" stroke="#ffffff" stroke-width="2">
+              <circle cx="50" cy="85" r="7"/>
+              <circle cx="212" cy="85" r="7"/>
+            </g>
+          </svg>
+        </div>
+        <div class="card-content">
+          <p class="card-number">Project 05 / Structure</p>
+          <h2 class="card-title">Glycoside Hydrolase Domains</h2>
+          <p class="card-description">Search GH families and proteins to explore domain signatures, positions and annotations from multiple databases.</p>
+          <span class="card-action">Explore domain signatures</span>
         </div>
       </a>
     </section>
