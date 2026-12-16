@@ -63,6 +63,21 @@ $cols = ['Query', 'Hit', 'Identity %', 'Coverage %', 'E-value', 'Bit score', 'De
 <title>CAZy GH BLAST search</title>
 <style>
   body { margin:0; font-family:"Source Sans 3",Ubuntu,sans-serif; background:#f3f7f6; color:#14302d; }
+  .github-pages-warning {
+    position: relative;
+    z-index: 10;
+    margin: 0;
+    padding: 1rem max(1rem, calc(50% - 30rem));
+    border-bottom: 3px solid #a45a00;
+    background: #fff3cd;
+    color: #7a4300;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .github-pages-warning strong {
+    display: block;
+    font-size: 1.05rem;
+  }
   header { background:#0f4c45; color:#fff; padding:2rem max(1rem, calc(50% - 30rem)); }
   h1 { margin:0 0 .4rem; }
   main { max-width:60rem; margin:auto; padding:1rem; }
@@ -78,6 +93,10 @@ $cols = ['Query', 'Hit', 'Identity %', 'Coverage %', 'E-value', 'Bit score', 'De
 </style>
 </head>
 <body>
+<aside class="github-pages-warning" role="alert" aria-label="Server compatibility warning">
+  <strong>This project does not work on GitHub Pages.</strong>
+  GitHub Pages cannot run the PHP and BLAST tools required here. Please visit the <strong>IQS private server</strong> to run the CAZy GH BLAST search.
+</aside>
 <header>
   <h1>CAZy GH BLAST search</h1>
   <p>Compare a protein sequence with glycoside hydrolase families GH1 to GH195.</p>
