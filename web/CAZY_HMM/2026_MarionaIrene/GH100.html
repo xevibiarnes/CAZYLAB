@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GH100</title>
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<style>
+/* Theme: #F54927 and tints, black text, Times New Roman */
+body,h1,h2,h3,h4,h5,h6,p,a,td,th,li,input,.w3-button{font-family:"Times New Roman",Times,serif !important;color:#000 !important}
+body{background-color:#FEF4F2}
+.w3-blue,.w3-hover-blue:hover{background-color:#F54927 !important;color:#000 !important}
+.w3-bar .w3-button:hover{background-color:#B8371D !important;color:#000 !important}
+.w3-pale-blue{background-color:#FCD2C9 !important;color:#000 !important}
+.w3-light-grey{background-color:#FAA493 !important;color:#000 !important}
+.w3-table-all{border-color:#F8765D !important}
+.w3-table-all tr{border-bottom:1px solid #FAA493 !important}
+.w3-table-all tr:nth-child(odd){background-color:#FFFFFF}
+.w3-table-all tr:nth-child(even){background-color:#FEE9E5}
+.w3-hoverable tbody tr:hover,.w3-hoverable tr:hover{background-color:#FCD2C9 !important}
+.w3-border,.w3-input{border-color:#F8765D !important}
+#cerca,.w3-input{background-color:#FFFFFF !important;color:#000 !important}
+#cerca::placeholder{color:#666 !important;opacity:1}
+.w3-text-grey{color:#555 !important}
+a{text-decoration:underline;text-decoration-color:#F54927}
+h1{border-bottom:3px solid #F54927;padding-bottom:4px}
+</style>
+</head>
+<body>
+<div class="w3-bar w3-blue">
+  <a href="index.html" class="w3-bar-item w3-button">Home</a>
+  <a href="http://www.cazy.org/Glycoside-Hydrolases.html" target="_blank" class="w3-bar-item w3-button">CAZy GH</a>
+</div>
+<div class="w3-container">
+<h1>GH100</h1>
+<p><a href="http://www.cazy.org/GH100.html" target="_blank">GH100 in CAZy</a></p>
+<div class="w3-panel w3-pale-blue"><p>
+Characterized sequences in CAZy: <b>12</b> · in the MSA: <b>10</b> · HMM length: <b>523</b> positions · Pfam: <a href="https://www.ebi.ac.uk/interpro/entry/pfam/PF12899" target="_blank">Glyco_hydro_100</a>
+</p></div>
+<h2>HMM logo</h2><div style="overflow-x:auto"><img src="data/GH100/GH100_logo.png" alt="logo GH100"></div>
+<h2>Downloads</h2><ul>
+<li><a href="data/GH100/GH100.hmm">GH100.hmm</a></li>
+<li><a href="data/GH100/GH100_logo.png">GH100_logo.png</a></li>
+<li><a href="data/GH100/mafft_GH100_trimAl.fasta">mafft_GH100_trimAl.fasta</a></li>
+</ul>
+<h2>Pfam domains in the HMM consensus sequence</h2>
+<table class="w3-table-all w3-small"><tr class="w3-blue">
+<th>Pfam</th>
+<th>name</th>
+<th>Pfam length</th>
+<th>i-Evalue</th>
+<th>score</th>
+<th>Pfam from</th>
+<th>Pfam to</th>
+<th>consensus from</th>
+<th>consensus to</th>
+<th>Pfam coverage</th>
+</tr>
+<tr><td>PF12899.15</td><td>Glyco_hydro_100</td><td>435</td><td>2.5e-234</td><td>779.3</td><td>1</td><td>435</td><td>47</td><td>487</td><td>1.00</td></tr>
+</table>
+<h2>Swiss-Prot: sequences assigned to GH100</h2>
+<table class="w3-table-all w3-small"><tr class="w3-blue">
+<th>accession</th>
+<th>E-value (sequence)</th>
+<th>domain score</th>
+<th>HMM coverage</th>
+<th>characterized</th>
+<th>description</th>
+</tr>
+<tr><td><a href="https://www.uniprot.org/uniprotkb/B9DFA8" target="_blank">B9DFA8</a></td><td>2e-299</td><td>998.2</td><td>0.95</td><td>yes</td><td>Alkaline/neutral invertase C, mitochondrial OS=Arabidopsis thaliana OX=3702 GN=INVC PE=1 SV=1</td></tr>
+<tr><td><a href="https://www.uniprot.org/uniprotkb/Q9FXA8" target="_blank">Q9FXA8</a></td><td>1.4e-295</td><td>985.5</td><td>0.98</td><td>yes</td><td>Alkaline/neutral invertase A, mitochondrial OS=Arabidopsis thaliana OX=3702 GN=INVA PE=1 SV=1</td></tr>
+<tr><td><a href="https://www.uniprot.org/uniprotkb/Q9LQF2" target="_blank">Q9LQF2</a></td><td>2.8e-268</td><td>895.3</td><td>0.93</td><td>yes</td><td>Alkaline/neutral invertase CINV1 OS=Arabidopsis thaliana OX=3702 GN=CINV1 PE=1 SV=1</td></tr>
+</table>
+<h2>Swiss-Prot: hits from other CAZy families</h2>
+<table class="w3-table-all w3-small"><tr class="w3-blue">
+<th>accession</th>
+<th>E-value (sequence)</th>
+<th>domain score</th>
+<th>HMM coverage</th>
+<th>CAZy (UniProt)</th>
+<th>description</th>
+</tr>
+</table>
+<h2>Swiss-Prot: hits without a CAZy family (candidates)</h2>
+<table class="w3-table-all w3-small"><tr class="w3-blue">
+<th>accession</th>
+<th>E-value (sequence)</th>
+<th>domain score</th>
+<th>HMM coverage</th>
+<th>description</th>
+</tr>
+<tr><td><a href="https://www.uniprot.org/uniprotkb/Q6H6N5" target="_blank">Q6H6N5</a></td><td>6e-282</td><td>940.5</td><td>0.92</td><td>Neutral/alkaline invertase 3, chloroplastic OS=Oryza sativa subsp. japonica OX=39947 GN=NIN3 PE=2 SV=1</td></tr>
+<tr><td><a href="https://www.uniprot.org/uniprotkb/Q10MC0" target="_blank">Q10MC0</a></td><td>2.3e-281</td><td>938.5</td><td>0.93</td><td>Neutral/alkaline invertase 1, mitochondrial OS=Oryza sativa subsp. japonica OX=39947 GN=NIN1 PE=1 SV=1</td></tr>
+<tr><td><a href="https://www.uniprot.org/uniprotkb/Q84JL5" target="_blank">Q84JL5</a></td><td>3.6e-279</td><td>931.3</td><td>0.93</td><td>Probable alkaline/neutral invertase A, chloroplastic OS=Arabidopsis thaliana OX=3702 GN=INVH PE=2 SV=1</td></tr>
+<tr><td><a href="https://www.uniprot.org/uniprotkb/Q9FK88" target="_blank">Q9FK88</a></td><td>1.9e-276</td><td>922.2</td><td>0.94</td><td>Alkaline/neutral invertase E, chloroplastic OS=Arabidopsis thaliana OX=3702 GN=INVE PE=1 SV=1</td></tr>
+<tr><td><a href="https://www.uniprot.org/uniprotkb/Q67XD9" target="_blank">Q67XD9</a></td><td>7.7e-262</td><td>874.1</td><td>0.91</td><td>Alkaline/neutral invertase CINV2 OS=Arabidopsis thaliana OX=3702 GN=CINV2 PE=1 SV=1</td></tr>
+<tr><td><a href="https://www.uniprot.org/uniprotkb/F4I2X9" target="_blank">F4I2X9</a></td><td>2.7e-254</td><td>849.2</td><td>0.91</td><td>Probable alkaline/neutral invertase D OS=Arabidopsis thaliana OX=3702 GN=INVD PE=2 SV=1</td></tr>
+<tr><td><a href="https://www.uniprot.org/uniprotkb/Q9SW48" target="_blank">Q9SW48</a></td><td>6.4e-254</td><td>848.0</td><td>0.88</td><td>Probable alkaline/neutral invertase B OS=Arabidopsis thaliana OX=3702 GN=INVB PE=1 SV=1</td></tr>
+<tr><td><a href="https://www.uniprot.org/uniprotkb/Q69T31" target="_blank">Q69T31</a></td><td>1.5e-253</td><td>846.7</td><td>0.88</td><td>Cytosolic invertase 1 OS=Oryza sativa subsp. japonica OX=39947 GN=CINV1 PE=1 SV=1</td></tr>
+<tr><td><a href="https://www.uniprot.org/uniprotkb/Q9C560" target="_blank">Q9C560</a></td><td>1.7e-250</td><td>836.7</td><td>0.93</td><td>Probable alkaline/neutral invertase F OS=Arabidopsis thaliana OX=3702 GN=INVF PE=2 SV=1</td></tr>
+</table>
+<h2>Characterized sequences (CAZy)</h2><p>
+<a href="https://www.uniprot.org/uniprotkb/A0A178W322" target="_blank">A0A178W322</a> <a href="https://www.uniprot.org/uniprotkb/A0A1I9LSJ7" target="_blank">A0A1I9LSJ7</a> <a href="https://www.uniprot.org/uniprotkb/B9DFA8" target="_blank">B9DFA8</a> <a href="https://www.uniprot.org/uniprotkb/B9DHK9" target="_blank">B9DHK9</a> <a href="https://www.uniprot.org/uniprotkb/F4HZY9" target="_blank">F4HZY9</a> <a href="https://www.uniprot.org/uniprotkb/O49890" target="_blank">O49890</a> <a href="https://www.uniprot.org/uniprotkb/Q7Y209" target="_blank">Q7Y209</a> <a href="https://www.uniprot.org/uniprotkb/Q8YWS9" target="_blank">Q8YWS9</a> <a href="https://www.uniprot.org/uniprotkb/Q8YYM9" target="_blank">Q8YYM9</a> <a href="https://www.uniprot.org/uniprotkb/Q9FXA8" target="_blank">Q9FXA8</a> <a href="https://www.uniprot.org/uniprotkb/Q9LQF2" target="_blank">Q9LQF2</a> <a href="https://www.uniprot.org/uniprotkb/Q9ZR47" target="_blank">Q9ZR47</a> </p>
+</div>
+<footer class="w3-container w3-light-grey w3-small">
+<p>Generated with make_web.sh on 2026-12-15. </p>
+</footer>
+</body>
+</html>
