@@ -150,7 +150,7 @@
 
     .projects {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
     }
 
@@ -178,6 +178,11 @@
     .project-card:nth-child(3) {
       --accent: var(--green);
       --pale: var(--green-pale);
+    }
+
+    .project-card:nth-child(4) {
+      --accent: #7257a5;
+      --pale: #f1edf7;
     }
 
     .project-card:hover,
@@ -233,6 +238,20 @@
       width: 84%;
       height: 84%;
       filter: drop-shadow(0 10px 12px rgb(76 128 100 / 12%));
+    }
+
+    .msa-visual {
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(135deg, rgb(114 87 165 / 8%), transparent 55%),
+        #f6f3fa;
+    }
+
+    .msa-visual svg {
+      width: 88%;
+      height: 88%;
+      filter: drop-shadow(0 10px 12px rgb(114 87 165 / 10%));
     }
 
     .card-content {
@@ -442,9 +461,53 @@
         </div>
         <div class="card-content">
           <p class="card-number">Project 03 / Evolution</p>
-          <h2 class="card-title">CAZy Phylogenies</h2>
+          <h2 class="card-title">Alejandro's CAZy Phylogenies</h2>
           <p class="card-description">Explore family trees, taxonomic color keys and downloadable Newick and annotation files.</p>
           <span class="card-action">View phylogenetic trees</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="CAZY_TREES/2026_CarlesAlvaro/index.html">
+        <div class="visual msa-visual" aria-hidden="true">
+          <svg viewBox="0 0 260 170" role="img">
+            <g fill="#7257a5">
+              <rect x="28" y="28" width="7" height="7" rx="2"/>
+              <rect x="28" y="51" width="7" height="7" rx="2"/>
+              <rect x="28" y="74" width="7" height="7" rx="2"/>
+              <rect x="28" y="97" width="7" height="7" rx="2"/>
+              <rect x="28" y="120" width="7" height="7" rx="2"/>
+            </g>
+            <g fill="none" stroke="#7257a5" stroke-width="3" stroke-linecap="round">
+              <path d="M38 31 H58 V54 H38"/>
+              <path d="M38 54 H58 V77 H38"/>
+              <path d="M38 77 H58 V100 H38"/>
+              <path d="M38 100 H58 V123 H38"/>
+              <path d="M58 54 V100"/>
+            </g>
+            <g fill="none" stroke="#17243d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M58 77 H92"/>
+              <path d="M92 77 L112 49"/>
+              <path d="M92 77 L112 105"/>
+              <path d="M112 49 L132 49"/>
+              <path d="M112 105 L132 105"/>
+              <path d="M132 49 L153 31"/>
+              <path d="M132 49 L153 67"/>
+              <path d="M132 105 L153 87"/>
+              <path d="M132 105 L153 123"/>
+            </g>
+            <g fill="#eb5a3d" stroke="#ffffff" stroke-width="2">
+              <circle cx="156" cy="31" r="7"/>
+              <circle cx="156" cy="67" r="7"/>
+              <circle cx="156" cy="87" r="7"/>
+              <circle cx="156" cy="123" r="7"/>
+            </g>
+          </svg>
+        </div>
+        <div class="card-content">
+          <p class="card-number">Project 04 / Evolution</p>
+          <h2 class="card-title">Carles' MSA &amp; Phylogenies</h2>
+          <p class="card-description">Browse 83 GH families with more than 10 sequences and download their phylogenetic Newick trees.</p>
+          <span class="card-action">Open MSA pipeline</span>
         </div>
       </a>
     </section>
