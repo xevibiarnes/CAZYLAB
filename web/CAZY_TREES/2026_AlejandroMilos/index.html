@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAZy Hydrolase Phylogeny</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; }
+    h1 { margin: 0; font-size: 1.5rem; }
+    .stats { font-size: 0.9rem; color: #64748b; }
+
+    /* Color Legend Bar */
+    .legend {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 1.1rem;
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 8px;
+      padding: 0.65rem 1rem; margin-bottom: 1rem; font-size: 0.85rem;
+    }
+    .legend-title { font-weight: 700; color: #475569; margin-right: 0.25rem; }
+    .legend-item { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+    .controls { display: flex; gap: 0.75rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+    input { padding: 0.5rem 0.8rem; border: 1px solid #cbd5e1; border-radius: 6px; width: 240px; }
+    button { padding: 0.5rem 0.8rem; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; cursor: pointer; }
+    button.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; }
+    th, td { padding: 0.9rem; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: middle; }
+    th { background: #f1f5f9; font-size: 0.8rem; text-transform: uppercase; color: #475569; }
+    .fam { font-weight: 700; font-size: 1.05rem; }
+    .thumb { width: 150px; height: 150px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1; cursor: zoom-in; display: block; }
+    .placeholder { width: 150px; height: 150px; border-radius: 6px; border: 1px dashed #cbd5e1; background: #f1f5f9; color: #64748b; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; text-align: center; }
+    .link { display: inline-block; padding: 0.4rem 0.75rem; border-radius: 6px; font-size: 0.85rem; text-decoration: none; background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
+    .link:hover { background: #2563eb; color: #fff; }
+    .annot { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+    .annot:hover { background: #15803d; color: #fff; }
+    .muted { color: #94a3b8; font-size: 0.85rem; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.85); align-items: center; justify-content: center; padding: 2rem; z-index: 999; }
+    .modal.open { display: flex; }
+    .modal img { max-width: 92vw; max-height: 90vh; background: #fff; padding: 0.5rem; border-radius: 8px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>CAZy Hydrolase Phylogeny</h1>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="legend">
+    <span class="legend-title">Tip Color Key:</span>
+    <span class="legend-item"><span class="dot" style="background:#2b83ba;"></span>Bacteria</span>
+    <span class="legend-item"><span class="dot" style="background:#fdae61;"></span>Fungi</span>
+    <span class="legend-item"><span class="dot" style="background:#00b4d8;"></span>Metazoa</span>
+    <span class="legend-item"><span class="dot" style="background:#d7191c;"></span>Viruses</span>
+    <span class="legend-item"><span class="dot" style="background:#1b9e77;"></span>Plants / Other Eukaryotes</span>
+  </div>
+
+  <div class="controls">
+    <input type="text" id="search" placeholder="Filter (e.g. GH33, Clan_E)..." />
+    <button class="active" data-filter="all">All</button>
+    <button data-filter="img">With Image</button>
+    <button data-filter="noimg">Missing Image</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%">Family</th>
+        <th style="width:30%">Tree Picture (.jpg)</th>
+        <th style="width:25%">Tree File (.nwk)</th>
+        <th style="width:25%">Metadata (.txt)</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+</div>
+
+<div class="modal" id="modal" onclick="this.classList.remove('open')">
+  <img id="modalImg" src="" />
+</div>
+
+<script>
+  // AUTO-DATA-START
+  const DATA = [
+    { fam: "GH1", img: true, annot: true },
+    { fam: "GH2", img: true, annot: true },
+    { fam: "GH3", img: false, annot: false },
+    { fam: "GH4", img: true, annot: true },
+    { fam: "GH5", img: true, annot: true },
+    { fam: "GH6", img: true, annot: true },
+    { fam: "GH7", img: true, annot: true },
+    { fam: "GH8", img: false, annot: false },
+    { fam: "GH9", img: true, annot: true },
+    { fam: "GH10", img: false, annot: false },
+    { fam: "GH11", img: false, annot: false },
+    { fam: "GH12", img: true, annot: true },
+    { fam: "GH13", img: true, annot: true },
+    { fam: "GH14", img: true, annot: true },
+    { fam: "GH15", img: true, annot: true },
+    { fam: "GH16", img: true, annot: true },
+    { fam: "GH17", img: true, annot: true },
+    { fam: "GH18", img: false, annot: false },
+    { fam: "GH19", img: true, annot: true },
+    { fam: "GH20", img: true, annot: true },
+    { fam: "GH22", img: true, annot: true },
+    { fam: "GH23", img: true, annot: true },
+    { fam: "GH24", img: true, annot: true },
+    { fam: "GH25", img: true, annot: true },
+    { fam: "GH26", img: true, annot: true },
+    { fam: "GH27", img: true, annot: true },
+    { fam: "GH28", img: false, annot: false },
+    { fam: "GH29", img: true, annot: true },
+    { fam: "GH30", img: true, annot: true },
+    { fam: "GH31", img: true, annot: true },
+    { fam: "GH32", img: false, annot: false },
+    { fam: "GH33", img: true, annot: true },
+    { fam: "GH34", img: true, annot: true },
+    { fam: "GH35", img: true, annot: true },
+    { fam: "GH36", img: true, annot: true },
+    { fam: "GH37", img: true, annot: true },
+    { fam: "GH38", img: true, annot: true },
+    { fam: "GH39", img: true, annot: true },
+    { fam: "GH42", img: true, annot: true },
+    { fam: "GH43", img: true, annot: true },
+    { fam: "GH44", img: true, annot: true },
+    { fam: "GH45", img: true, annot: true },
+    { fam: "GH46", img: true, annot: true },
+    { fam: "GH47", img: true, annot: true },
+    { fam: "GH48", img: false, annot: false },
+    { fam: "GH49", img: true, annot: true },
+    { fam: "GH50", img: true, annot: true },
+    { fam: "GH51", img: true, annot: true },
+    { fam: "GH52", img: true, annot: true },
+    { fam: "GH53", img: true, annot: true },
+    { fam: "GH54", img: true, annot: true },
+    { fam: "GH55", img: true, annot: true },
+    { fam: "GH56", img: true, annot: true },
+    { fam: "GH57", img: true, annot: true },
+    { fam: "GH58", img: true, annot: true },
+    { fam: "GH59", img: true, annot: true },
+    { fam: "GH62", img: true, annot: true },
+    { fam: "GH63", img: true, annot: true },
+    { fam: "GH64", img: true, annot: true },
+    { fam: "GH65", img: true, annot: true },
+    { fam: "GH66", img: true, annot: true },
+    { fam: "GH67", img: true, annot: true },
+    { fam: "GH68", img: false, annot: false },
+    { fam: "GH70", img: true, annot: true },
+    { fam: "GH71", img: true, annot: true },
+    { fam: "GH72", img: false, annot: false },
+    { fam: "GH73", img: true, annot: true },
+    { fam: "GH74", img: true, annot: true },
+    { fam: "GH75", img: false, annot: false },
+    { fam: "GH76", img: true, annot: true },
+    { fam: "GH77", img: true, annot: true },
+    { fam: "GH78", img: true, annot: true },
+    { fam: "GH79", img: true, annot: true },
+    { fam: "GH80", img: true, annot: true },
+    { fam: "GH81", img: true, annot: true },
+    { fam: "GH82", img: true, annot: true },
+    { fam: "GH83", img: true, annot: true },
+    { fam: "GH84", img: true, annot: true },
+    { fam: "GH85", img: true, annot: true },
+    { fam: "GH86", img: true, annot: true },
+    { fam: "GH87", img: true, annot: true },
+    { fam: "GH88", img: true, annot: true },
+    { fam: "GH89", img: true, annot: true },
+    { fam: "GH91", img: true, annot: true },
+    { fam: "GH92", img: true, annot: true },
+    { fam: "GH93", img: true, annot: true },
+    { fam: "GH94", img: true, annot: true },
+    { fam: "GH95", img: true, annot: true },
+    { fam: "GH96", img: true, annot: true },
+    { fam: "GH97", img: true, annot: true },
+    { fam: "GH98", img: true, annot: true },
+    { fam: "GH99", img: true, annot: true },
+    { fam: "GH100", img: true, annot: true },
+    { fam: "GH101", img: true, annot: true },
+    { fam: "GH102", img: true, annot: true },
+    { fam: "GH103", img: true, annot: true },
+    { fam: "GH104", img: true, annot: true },
+    { fam: "GH105", img: true, annot: true },
+    { fam: "GH106", img: true, annot: true },
+    { fam: "GH107", img: true, annot: true },
+    { fam: "GH108", img: true, annot: true },
+    { fam: "GH109", img: true, annot: true },
+    { fam: "GH110", img: true, annot: true },
+    { fam: "GH112", img: true, annot: true },
+    { fam: "GH113", img: true, annot: true },
+    { fam: "GH115", img: true, annot: true },
+    { fam: "GH116", img: true, annot: true },
+    { fam: "GH117", img: true, annot: true },
+    { fam: "GH118", img: true, annot: true },
+    { fam: "GH119", img: true, annot: true },
+    { fam: "GH120", img: true, annot: true },
+    { fam: "GH121", img: true, annot: true },
+    { fam: "GH123", img: true, annot: true },
+    { fam: "GH125", img: true, annot: true },
+    { fam: "GH127", img: true, annot: true },
+    { fam: "GH128", img: true, annot: true },
+    { fam: "GH129", img: true, annot: true },
+    { fam: "GH130", img: true, annot: true },
+    { fam: "GH132", img: true, annot: true },
+    { fam: "GH133", img: true, annot: true },
+    { fam: "GH134", img: true, annot: true },
+    { fam: "GH135", img: true, annot: true },
+    { fam: "GH136", img: true, annot: true },
+    { fam: "GH138", img: true, annot: true },
+    { fam: "GH141", img: true, annot: true },
+    { fam: "GH144", img: true, annot: true },
+    { fam: "GH146", img: true, annot: true },
+    { fam: "GH150", img: true, annot: true },
+    { fam: "GH153", img: true, annot: true },
+    { fam: "GH157", img: true, annot: true },
+    { fam: "GH158", img: true, annot: true },
+    { fam: "GH159", img: true, annot: true },
+    { fam: "GH161", img: true, annot: true },
+    { fam: "GH167", img: true, annot: true },
+    { fam: "GH168", img: true, annot: true },
+    { fam: "GH172", img: true, annot: true },
+    { fam: "GH174", img: true, annot: true },
+    { fam: "GH183", img: true, annot: true },
+    { fam: "GH186", img: true, annot: true },
+    { fam: "GH189", img: true, annot: true },
+    { fam: "GH192", img: true, annot: true },
+    { fam: "clan_GH_E", img: true, annot: true },
+  ];
+  // AUTO-DATA-END
+
+  const tbody = document.getElementById("tbody");
+  const search = document.getElementById("search");
+  const stats = document.getElementById("stats");
+  const modal = document.getElementById("modal");
+  const modalImg = document.getElementById("modalImg");
+  let filter = "all";
+
+  function render() {
+    const q = search.value.toLowerCase().trim();
+    const withImg = DATA.filter(d => d.img).length;
+    stats.textContent = `${withImg} of ${DATA.length} families have images`;
+    tbody.innerHTML = "";
+
+    DATA.filter(d => {
+      if (filter === "img" && !d.img) return false;
+      if (filter === "noimg" && d.img) return false;
+      return d.fam.toLowerCase().includes(q);
+    }).forEach(d => {
+      const tr = document.createElement("tr");
+
+      const td1 = document.createElement("td");
+      td1.innerHTML = `<span class="fam">${d.fam}</span>`;
+
+      const td2 = document.createElement("td");
+      if (d.img) {
+        const img = document.createElement("img");
+        img.src = `images/${d.fam}.jpg`;
+        img.className = "thumb";
+        img.onclick = () => { modalImg.src = img.src; modal.classList.add("open"); };
+        td2.appendChild(img);
+      } else {
+        td2.innerHTML = `<div class="placeholder">No image yet<br>(&lt;3 sequences)</div>`;
+      }
+
+      const td3 = document.createElement("td");
+      td3.innerHTML = `<a class="link" href="CAZY_TREES/${d.fam}_tree.nwk" download="${d.fam}_tree.nwk">${d.fam}_tree.nwk</a>`;
+
+      const td4 = document.createElement("td");
+      td4.innerHTML = d.annot
+        ? `<a class="link annot" href="annotations/${d.fam}_itol.txt" download="${d.fam}_itol.txt">${d.fam}_itol.txt</a>`
+        : `<span class="muted">—</span>`;
+
+
+      tr.append(td1, td2, td3, td4);
+      tbody.appendChild(tr);
+    });
+  }
+
+  search.addEventListener("input", render);
+  document.querySelectorAll(".controls button").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll(".controls button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      filter = btn.dataset.filter;
+      render();
+    };
+  });
+  render();
+</script>
+</body>
+</html>
+
