@@ -1,4 +1,11 @@
-# CAZYLAB
+<div align="center">
+  <img src="web/assets/cazylab-emblem.png" alt="CAZYLAB logo" width="200">
+
+  <h1>CAZYLAB</h1>
+  <p><strong>Exploring the enzyme landscape</strong></p>
+  <p>Sequence · Structure · Function</p>
+  <p><a href="https://xevibiarnes.github.io/CAZYLAB/">Explore the CAZYLAB website →</a></p>
+</div>
 
 CAZYLAB brings together projects on the sequence, structure and function of carbohydrate-active enzymes (CAZymes), with a focus on glycoside hydrolases. The projects are developed by students of the Master's in Bioengineering at [IQS Barcelona](https://iqs.edu/en/) for the subject **Bioinformatics and Biomolecular Modelling**.
 
