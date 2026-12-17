@@ -52,46 +52,48 @@
     .page {
       width: min(1180px, calc(100% - 40px));
       margin: 0 auto;
-      padding: 56px 0 36px;
+      padding: 24px 0 36px;
+    }
+
+    .site-header {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 32px;
+    }
+
+    .iqs-link {
+      display: block;
+      border-radius: 8px;
+    }
+
+    .iqs-link:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 4px;
+    }
+
+    .iqs-link img {
+      display: block;
+      width: 100px;
+      height: auto;
     }
 
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 220px;
-      align-items: end;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+      align-items: center;
       gap: 32px;
       margin-bottom: 38px;
       border-bottom: 1px solid rgb(23 36 61 / 12%);
       padding-bottom: 30px;
     }
 
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .lab-label {
       margin: 0 0 12px;
       color: var(--coral-dark);
-      font-size: 0.78rem;
+      font-size: 0.85rem;
       font-weight: 800;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 34px;
-      height: 3px;
-      border-radius: 999px;
-      background: var(--coral);
-    }
-
-    .cazylab-logo {
-      width: 260px;
-      max-width: 100%;
-      height: auto;
-      display: block;
-      margin: 0 0 18px -8px;
-      filter: drop-shadow(0 10px 18px rgb(23 36 61 / 8%));
     }
 
     h1 {
@@ -110,31 +112,37 @@
       line-height: 1.7;
     }
 
-    .hero-mark {
-      display: grid;
-      width: 220px;
-      min-height: 190px;
-      justify-self: end;
-      place-items: center;
-      border-radius: 12px;
-      transition: background-color 180ms ease, transform 180ms ease;
+    .intro a {
+      color: var(--blue);
+      font-weight: 700;
+      text-underline-offset: 3px;
     }
 
-    .hero-mark:hover,
-    .hero-mark:focus-visible {
-      background: rgb(255 255 255 / 82%);
-      transform: translateY(-2px);
-    }
-
-    .hero-mark:focus-visible {
+    .intro a:focus-visible {
       outline: 3px solid var(--blue);
-      outline-offset: 4px;
+      outline-offset: 3px;
     }
 
-    .hero-mark img {
-      width: 188px;
-      height: auto;
+    .lab-brand {
+      width: 100%;
+      max-width: 320px;
+      margin: 0;
+      justify-self: end;
+      text-align: center;
+    }
+
+    .lab-brand img {
       display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 12px 20px rgb(23 36 61 / 12%));
+    }
+
+    .lab-brand figcaption {
+      color: var(--ink);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
     }
 
     .projects {
@@ -360,15 +368,7 @@
 
     @media (max-width: 900px) {
       .hero {
-        grid-template-columns: 1fr 150px;
-      }
-
-      .hero-mark {
-        width: 170px;
-      }
-
-      .hero-mark img {
-        width: 150px;
+        grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
       }
 
       .projects {
@@ -391,15 +391,16 @@
     @media (max-width: 620px) {
       .page {
         width: min(100% - 28px, 1180px);
-        padding-top: 36px;
+        padding-top: 20px;
       }
 
       .hero {
         grid-template-columns: 1fr;
       }
 
-      .hero-mark {
-        display: none;
+      .lab-brand {
+        max-width: 240px;
+        justify-self: center;
       }
 
       h1 {
@@ -436,15 +437,21 @@
 </head>
 <body>
   <main class="page">
-    <header class="hero">
-      <div>
-        <img class="cazylab-logo" src="assets/cazylab-logo.svg" alt="CAZYLAB">
-        <h1>Explore the enzyme landscape.</h1>
-        <p class="intro">These projects are carried out by students of the Master's in Bioengineering at IQS Barcelona, for the subject <strong>Bioinformatics and Biomolecular Modelling</strong>. They provide laboratory resources for exploring sequence, structure and function across glycoside hydrolase families.</p>
-      </div>
-      <a class="hero-mark" href="https://iqs.edu/en/" target="_blank" rel="noopener noreferrer" aria-label="Visit the IQS Barcelona website">
+    <div class="site-header">
+      <a class="iqs-link" href="https://iqs.edu/en/" aria-label="Visit the IQS Barcelona website">
         <img src="assets/iqs-logo.svg" alt="IQS Barcelona">
       </a>
+    </div>
+    <header class="hero">
+      <div>
+        <p class="lab-label">CAZYLAB</p>
+        <h1>Explore the enzyme landscape.</h1>
+        <p class="intro">These projects are carried out by students of the <a href="https://iqs.edu/en/studies/master-bioengineering/">Master's in Bioengineering</a> at IQS Barcelona, for the subject <strong>Bioinformatics and Biomolecular Modelling</strong>. They provide laboratory resources for exploring sequence, structure and function across glycoside hydrolase families.</p>
+      </div>
+      <figure class="lab-brand">
+        <img src="assets/cazylab-emblem.png" alt="CAZYLAB emblem: a protein ribbon and connected sugar rings" width="1254" height="1254">
+        <figcaption>CAZYLAB</figcaption>
+      </figure>
     </header>
 
     <section class="projects" aria-label="Available projects">
