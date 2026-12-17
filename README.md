@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="web/assets/cazylab-emblem.png" alt="CAZYLAB logo" width="200">
+  <a href="https://xevibiarnes.github.io/CAZYLAB/" target="_blank" rel="noopener noreferrer"><img src="web/assets/cazylab-emblem.png" alt="CAZYLAB logo" width="200"></a>
 
-  <h1><b>CAZY</b>LAB</h1>
+  <h1><a href="https://xevibiarnes.github.io/CAZYLAB/" target="_blank" rel="noopener noreferrer"><b>CAZY</b>LAB</a></h1>
   <p><strong>Exploring the <b>C</b>arbohydrate <b>A</b>ctive En<b>ZY</b>mes Landscape</strong></p>
   <p>Sequence · Structure · Function</p>
   <p><a href="https://xevibiarnes.github.io/CAZYLAB/">Explore the CAZYLAB website →</a></p>
