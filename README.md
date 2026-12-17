@@ -1,8 +1,8 @@
 <div align="center">
   <img src="web/assets/cazylab-emblem.png" alt="CAZYLAB logo" width="200">
 
-  <h1>CAZYLAB</h1>
-  <p><strong>Exploring the enzyme landscape</strong></p>
+  <h1><b>CAZY</b>LAB</h1>
+  <p><strong>Exploring the <b>C</b>arbohydrate <b>A</b>ctive En<b>ZY</b>mes Landscape</strong></p>
   <p>Sequence · Structure · Function</p>
   <p><a href="https://xevibiarnes.github.io/CAZYLAB/">Explore the CAZYLAB website →</a></p>
 </div>
